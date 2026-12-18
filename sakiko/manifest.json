@@ -1,0 +1,44 @@
+{
+  "id": "sakiko",
+  "name": {
+    "zh": "丰川祥子（小祥）",
+    "en": "Sakiko Togawa"
+  },
+  "description": {
+    "zh": "校服小祥 · 喝茶、思考、弹琴",
+    "en": "School uniform · tea, thinking and piano"
+  },
+  "renderer": "layers",
+  "overhang": 0.24,
+  "version": "1.0.0",
+  "preview": "idle-calm.png",
+  "poses": {
+    "idle-calm": {
+      "body": "idle-calm.png"
+    },
+    "idle-full": {
+      "body": "idle-full.png"
+    },
+    "idle-anxious": {
+      "body": "idle-anxious.png"
+    },
+    "idle-critical": {
+      "body": "idle-critical.png"
+    },
+    "thinking": {
+      "body": "thinking.png"
+    },
+    "working-calm": {
+      "body": "working-calm.png"
+    },
+    "working-stressed": {
+      "body": "working-stressed.png"
+    },
+    "waiting": {
+      "body": "waiting.png"
+    },
+    "grabbed": {
+      "body": "grabbed.png"
+    }
+  }
+}
