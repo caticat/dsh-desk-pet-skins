@@ -1,0 +1,181 @@
+"""Read Git objects only. Never import or execute contributor content."""
+import argparse, base64, io, json, re, subprocess, warnings
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+Image.MAX_IMAGE_PIXELS = 16777216
+warnings.simplefilter("error", Image.DecompressionBombWarning)
+MiB = 1024 * 1024
+BASE = 'idle-calm idle-full idle-anxious idle-critical thinking working-calm working-stressed waiting grabbed'.split()
+EXTRA = dict(sleeping='idle-calm', reading='thinking', executing='working-calm',
+             compacting='thinking', celebrating='idle-full', error='idle-anxious', petted='idle-calm')
+LAYERS = 'tail ahoge body earL earR blink fxL fxR'.split()
+LEGACY = '7aaa48411ebac8716beb52b60012e3900ced973a'
+
+def check(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+def git(*args):
+    return subprocess.check_output(['git', *args])
+
+def entries(*args):
+    return git(*args).decode('utf8').rstrip('\0').split('\0')
+
+def valid_id(name):
+    return re.fullmatch('[a-z0-9][a-z0-9_-]{0,47}', name) and not re.fullmatch(
+        'slime|whale|whale-hoodie|previews|catalog-previews|con|prn|aux|nul|com[0-9]|lpt[0-9]', name)
+
+def version(v):
+    check(isinstance(v, str) and re.fullmatch(r'(0|[1-9]\d{0,8})(\.(0|[1-9]\d{0,8})){2}', v), 'Use x.y.z')
+    return tuple(map(int, v.split('.')))
+
+def tree(ref, name):
+    files = {}
+    total = 0
+    for row in entries('ls-tree', '-rlz', ref, '--', name + '/'):
+        if not row:
+            continue
+        info, path = row.split('\t', 1)
+        mode, kind, oid, size = info.split()
+        check(mode == '100644' and kind == 'blob', 'Only regular files allowed')
+        rel = path[len(name)+1:]
+        check(rel == 'manifest.json' or (len(rel) <= 180 and '..' not in rel and
+              re.fullmatch(r'[\w. -]+(?:/[\w. -]+)*\.(png|gif|webp)', rel, re.I) and
+              all(not re.match(r'^(con|prn|aux|nul|com\d|lpt\d)(\.|$)', p, re.I) and
+                  not p.endswith(('.', ' ')) for p in rel.split('/'))), 'Unexpected path: '+path)
+        check(0 < int(size) <= (65536 if rel == 'manifest.json' else 4*MiB), 'Size: '+path)
+        total += int(size)
+        files[rel] = oid
+    check(total <= 32*MiB and len(files) <= 256, 'Pack too large')
+    check(len(files) == len(set(k.casefold() for k in files)), 'Case conflict')
+    check('manifest.json' in files, 'Missing manifest.json')
+    return files
+
+def read_manifest(files):
+    return json.loads(git('cat-file', 'blob', files['manifest.json']).decode('utf-8-sig'))
+
+def text(s, limit):
+    return isinstance(s, str) and 0 < len(s.strip()) <= limit and s.isprintable()
+
+def inspect(ref, name, base=None, author=None):
+    check(valid_id(name), 'Reserved or invalid skin ID')
+    files = tree(ref, name)
+    m = read_manifest(files)
+    rev = git('log','-1','--format=%H',ref,'--',name+'/').decode().strip()
+    check(m['id'] == name and m.get('renderer','layers') == 'layers', 'Folder and layer skin ID must match')
+    if name == 'sakiko' and rev == LEGACY:
+        m.update(github='caticat', author='caticat', category='character', tags=['sakiko'], license='Legacy fan art')
+    for field in ['name','description']:
+        check(all(text(m[field][lang], 48 if field == 'name' else 160) for lang in ['en','zh']), 'Missing bilingual '+field)
+    check(text(m['author'],48) and text(m['license'],120), 'Author and license required')
+    check(re.fullmatch('[A-Za-z0-9][A-Za-z0-9-]{0,38}',m['github']), 'Invalid GitHub login')
+    check(m['category'] in ['character','animal','fantasy','other'], 'Bad category')
+    check(isinstance(m['tags'], list) and len(m['tags']) <= 6 and all(text(t,20) for t in m['tags']), 'Bad tags')
+    ver = version(m['version'])
+    if rev != LEGACY:
+        check(m.get('rightsConfirmed') is True, 'Confirm redistribution rights')
+    if base:
+        check(m['github'].lower() == author.lower(), 'GitHub login must match PR author')
+        if git('ls-tree', base, '--', name):
+            old = read_manifest(tree(base, name))
+            owner = old.get('github', 'caticat')
+            check(owner.lower() == author.lower(), 'Only the original author can update this ID')
+            check(ver > version(old['version']), 'Increase version for updates')
+    poses = m['poses']
+    check(set(BASE) <= set(poses) <= set(BASE + list(EXTRA)), 'Expected 9 base poses and known optional poses only')
+    speech = m.get('speech', {})
+    events = {'hello','petted','waiting','celebrating','error','idle-full','reading','working-calm','peek','stretch'}
+    check(isinstance(speech, dict) and set(speech) <= {'zh','en'}, 'Invalid speech language')
+    for lines in speech.values():
+        check(isinstance(lines, dict) and set(lines) <= events, 'Invalid speech event')
+        for line in lines.values():
+            check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
+    strips = m.get('motion',{}).get('strips',{})
+    check(set(strips) <= set(poses), 'Missing animated pose')
+    uses = {}
+    for key, layers in list(poses.items()):
+        if isinstance(layers,str):
+            layers = poses[key] = {'body':layers}
+        check('body' in layers and set(layers) <= set(LAYERS), 'Invalid pose '+key)
+        clip = strips.get(key)
+        if key in strips:
+            check(clip['layer'] in layers and clip['layer'] in ('body','tail','fxL','fxR') and
+                  type(clip['fps']) is int and 1 <= clip['fps'] <= 24 and
+                  type(clip['frames']) is int and 2 <= clip['frames'] <= 32, 'Bad strip '+key)
+        for layer,path in layers.items():
+            frames = clip['frames'] if clip and clip['layer'] == layer else 1
+            check(uses.setdefault(path,frames) == frames, 'Mixed strip and still: '+path)
+    preview = m.get('preview',poses['idle-calm']['body'])
+    check(uses.setdefault(preview,1) == 1, 'Preview must be a still')
+    check(set(files) == set(uses) | {'manifest.json'}, 'Missing or unreferenced images')
+    images = {}
+    size = None
+    for path, frames in uses.items():
+        with Image.open(io.BytesIO(git('cat-file','blob',files[path]))) as im:
+            check(im.format in ['PNG','GIF','WEBP'] and im.format.lower() == path.split('.')[-1].lower(), 'Format: '+path)
+            check(im.width == frames*im.height and im.height <= 2048 and (frames == 1 or im.format == 'PNG'), 'Canvas: '+path)
+            if path != preview or any(path in layers.values() for layers in poses.values()):
+                size = size or im.height
+                check(size == im.height, 'Mismatched canvases')
+            check(getattr(im,'n_frames',1)*im.width*im.height <= 32000000, 'Too many pixels')
+            im.load()
+            images[path] = im.crop((0,0,im.height,im.height)).convert('RGBA').resize((144,144),Image.Resampling.LANCZOS)
+    sheet = Image.new('RGB',(640,720),'#f4f6fb')
+    draw = ImageDraw.Draw(sheet)
+    for i,key in enumerate(BASE + list(EXTRA)):
+        layers = poses.get(key) or poses[EXTRA[key]]
+        tile = Image.new('RGBA',(144,144))
+        for layer in LAYERS:
+            if layer in layers and (layer != 'blink' or key == 'sleeping'):
+                tile.alpha_composite(images[layers[layer]])
+        x,y = i%4*160+8, i//4*180+4
+        sheet.paste(tile,(x,y),tile)
+        draw.text((x,y+147),key+(' *' if key not in poses else ''),fill='#152448')
+        if i == 0:
+            thumb = tile
+    buf = io.BytesIO()
+    thumb.save(buf,'PNG')
+    check(len(buf.getvalue()) <= 131072,'Thumbnail too large')
+    item = {k:m[k] for k in ('id','name','description','version','github','author','category','tags','license')}
+    item.update(revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
+                updated=int(git('log','-1','--format=%ct',rev)))
+    return item, sheet, buf.getvalue()
+
+def review(base, head, author, out):
+    for ref in (base,head):
+        check(re.fullmatch('[0-9a-f]{40}',ref), 'Use full commit IDs')
+    paths = entries('diff','--no-renames','--name-only','-z',base+'...'+head)
+    ids = {p.split('/')[0] for p in paths}
+    check(len(ids)==1 and all('/' in p for p in paths), 'Submit one skin only')
+    name = ids.pop()
+    item,sheet,thumb = inspect(head,name,base,author)
+    out.mkdir(exist_ok=True)
+    sheet.save(out/(name+'-16.png'))
+    (out/(name+'.png')).write_bytes(thumb)
+    speech = read_manifest(tree(head,name)).get('speech',{})
+    (out/'speech.json').write_text(json.dumps(speech, ensure_ascii=False, indent=2),encoding='utf-8')
+    print('Validated',name,item['version'],'by',author)
+
+def publish():
+    Path('previews').mkdir(exist_ok=True)
+    items = []
+    for name in sorted(entries('ls-tree','-dz','--name-only','HEAD')):
+        if name in ['previews','.github']:
+            continue
+        item,sheet,thumb = inspect('HEAD',name)
+        items.append(item)
+        sheet.save('previews/'+name+'-16.png')
+        Path('previews',name+'.png').write_bytes(thumb)
+    body = json.dumps({'skins':items},ensure_ascii=False,indent=2).encode()+b'\n'
+    check(items and len(body) <= 4*MiB,'Invalid catalog size')
+    Path('catalog.json').write_bytes(body)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--review',nargs=3,metavar=('BASE','HEAD','AUTHOR'))
+    args = parser.parse_args()
+    if args.review:
+        review(*args.review,Path('review'))
+    else:
+        publish()

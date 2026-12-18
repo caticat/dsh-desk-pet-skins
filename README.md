@@ -8,10 +8,12 @@
 
 校服造型，16 种状态（插件 0.4.0 起支持全部动作）。非官方同人作品，使用 AI 辅助绘制，角色属于原权利人。本仓库不包含插件可执行代码。
 
-## 添加或更新商店皮肤
+## 添加或更新商店皮肤 · Contribute
 
-1. 在仓库根目录创建 `<id>/manifest.json` 和九种基础姿态的素材，可按需添加扩展姿态，参考 `sakiko/`。更新已有皮肤时递增 version。先提交素材，目录会锁定到这次提交。
-2. 在 `previews/<id>.png` 放一张小于等于 128 KiB 的 PNG 缩略图。运行 `node build-catalog.mjs`，生成含缩略图的目录。
-3. 提交缩略图和 `catalog.json`，推送到 main。插件 0.3.0 起，在「皮肤商店」点击「刷新」即可发现更新，无需重新发布插件。
+1. 使用 [插件制作器和投稿功能](https://github.com/caticat/dsh-desk-pet/blob/master/COMMUNITY.md) 导出投稿包。向 main 提交单个 ID 目录，含 manifest.json 和引用的图片。请勿提交目录索引或预览图。
+2. 填写双语名称和简介、GitHub 用户名、作者名、分类、标签、分发授权和权利确认。更新须由原投稿账号递增版本。可选 speech 包含 zh、en 两组纯文本，每个事件最多 32 个 UTF-16 单元。图片画布必须统一，单帧边长不超过 2048。单图 4 MiB，整包 32 MiB。
+3. 维护者检查 Review skin 结果及附件中的动作图与 speech.json，核实权利和风格后合并。Publish catalog 自动生成缩略图并把目录锁定到素材提交。成功后手动刷新商店即可。发布失败可在 Actions 重新运行。
 
-离线导入时只需选择一套皮肤的文件夹，或将其压缩成单独的 ZIP。请保留相对路径。
+Open one PR per skin against main. Only include the ID folder with its manifest and referenced artwork. The GitHub login must match the contributor. Updates require the original account and a higher x.y.z version. Include bilingual names and descriptions, author, category, tags, license and permission confirmation. Optional bilingual speech is reviewed with the artwork.
+
+Maintainers should check the review artifact and redistribution rights before merging. The main workflow rebuilds the catalog and previews. Local checks use Python 3.13 with Pillow 13.0.0. Run `python test_catalog.py` for tests or `python catalog.py` to rebuild from committed assets.

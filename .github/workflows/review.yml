@@ -1,0 +1,37 @@
+name: Review skin
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Never check out a PR, run its scripts or use its workflow definitions.
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: 'python -m pip install --only-binary=:all: Pillow==13.0.0'
+      - name: Check identity, version and artwork
+        env:
+          NUMBER: ${{ github.event.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          git fetch --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/pull/$NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          python -I catalog.py --review "$BASE" "$HEAD_SHA" "$AUTHOR"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: skin-preview-${{ github.event.number }}
+          path: review/*
+          if-no-files-found: error
