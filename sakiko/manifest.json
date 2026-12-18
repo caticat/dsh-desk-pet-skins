@@ -5,12 +5,12 @@
     "en": "Sakiko Togawa"
   },
   "description": {
-    "zh": "校服小祥 · 喝茶、思考、弹琴",
-    "en": "School uniform · tea, thinking and piano"
+    "zh": "校服小祥 · 16 态，读书、弹琴、打盹和摸头",
+    "en": "16 poses · books, piano, naps and head pats"
   },
   "renderer": "layers",
-  "overhang": 0.24,
-  "version": "1.0.0",
+  "overhang": 0.26,
+  "version": "1.1.0",
   "preview": "idle-calm.png",
   "poses": {
     "idle-calm": {
@@ -39,6 +39,27 @@
     },
     "grabbed": {
       "body": "grabbed.png"
+    },
+    "sleeping": {
+      "body": "sleeping.png"
+    },
+    "reading": {
+      "body": "reading.png"
+    },
+    "executing": {
+      "body": "executing.png"
+    },
+    "compacting": {
+      "body": "compacting.png"
+    },
+    "celebrating": {
+      "body": "celebrating.png"
+    },
+    "error": {
+      "body": "error.png"
+    },
+    "petted": {
+      "body": "petted.png"
     }
   }
 }

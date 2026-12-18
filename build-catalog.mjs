@@ -13,7 +13,8 @@ for (const id of fs.readdirSync('.').sort()) {
   const manifest = JSON.parse(git('show', revision + ':' + id + '/manifest.json'))
   if (manifest.id !== id || !manifest.version) throw Error('Check id and version: ' + id)
   const files = new Set(git('ls-tree', '-r', '--name-only', revision, '--', id).split('\n'))
-  for (const key of 'idle-calm idle-full idle-anxious idle-critical thinking working-calm working-stressed waiting grabbed'.split(' ')) {
+  const required = 'idle-calm idle-full idle-anxious idle-critical thinking working-calm working-stressed waiting grabbed'.split(' ')
+  for (const key of new Set([...required, ...Object.keys(manifest.poses)])) {
     const pose = manifest.poses[key]
     if (!(typeof pose === 'string' || pose?.body)) throw Error(id + ': missing ' + key)
     for (const file of typeof pose === 'string' ? [pose] : Object.values(pose)) {
