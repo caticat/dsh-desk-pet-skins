@@ -10,14 +10,15 @@
   },
   "renderer": "layers",
   "overhang": 0.26,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "preview": "idle-calm.png",
   "poses": {
     "idle-calm": {
       "body": "idle-calm.png"
     },
     "idle-full": {
-      "body": "idle-full.png"
+      "body": "idle-full.png",
+      "fxL": "steam.png"
     },
     "idle-anxious": {
       "body": "idle-anxious.png"
@@ -29,7 +30,8 @@
       "body": "thinking.png"
     },
     "working-calm": {
-      "body": "working-calm.png"
+      "body": "working-calm.png",
+      "fxL": "notes.png"
     },
     "working-stressed": {
       "body": "working-stressed.png"
@@ -53,13 +55,162 @@
       "body": "compacting.png"
     },
     "celebrating": {
-      "body": "celebrating.png"
+      "body": "celebrating.png",
+      "fxL": "sparkles.png"
     },
     "error": {
       "body": "error.png"
     },
     "petted": {
-      "body": "petted.png"
+      "body": "petted.png",
+      "fxL": "hearts.png"
     }
-  }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "我在哦。",
+        "今天也请多关照。",
+        "一起安静一会儿吧。"
+      ],
+      "petted": [
+        "唔……",
+        "轻一点哦。",
+        "头发会乱的。"
+      ],
+      "waiting": [
+        "这里请你确认。",
+        "我等你。",
+        "慢慢来就好。"
+      ],
+      "celebrating": [
+        "这样就好了。",
+        "最后一个音也落下了。",
+        "辛苦了。"
+      ],
+      "error": [
+        "有个音不对。",
+        "这里出了点差错。",
+        "先停一下吧。"
+      ],
+      "idle-full": [
+        "喝杯茶吧。",
+        "茶还温着。",
+        "休息一小会儿。"
+      ],
+      "reading": [
+        "再读一页。",
+        "这一段很喜欢。",
+        "书签放在哪里了？"
+      ],
+      "working-calm": [
+        "练一段琴。",
+        "从这小节开始。",
+        "轻一点，再轻一点。"
+      ],
+      "peek": [
+        "嗯？",
+        "你叫我吗？",
+        "我听着呢。"
+      ],
+      "stretch": [
+        "手指放松一下。",
+        "稍微歇一会儿。",
+        "调整一下坐姿。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "I’m here.",
+        "Nice to see you.",
+        "A quiet moment together?"
+      ],
+      "petted": [
+        "Mm…",
+        "Gently, please.",
+        "Mind my hair."
+      ],
+      "waiting": [
+        "Please check this.",
+        "I’ll wait.",
+        "Take your time."
+      ],
+      "celebrating": [
+        "There we go.",
+        "The last note fades.",
+        "Well done."
+      ],
+      "error": [
+        "A wrong note.",
+        "Something went wrong.",
+        "Let’s pause here."
+      ],
+      "idle-full": [
+        "Tea time.",
+        "The tea is still warm.",
+        "A brief rest."
+      ],
+      "reading": [
+        "One more page.",
+        "I like this passage.",
+        "Where’s my bookmark?"
+      ],
+      "working-calm": [
+        "A little piano practice.",
+        "From this measure.",
+        "Softly, softer still."
+      ],
+      "peek": [
+        "Hm?",
+        "Did you call?",
+        "I’m listening."
+      ],
+      "stretch": [
+        "Resting my fingers.",
+        "A short pause.",
+        "Sitting up straight."
+      ]
+    }
+  },
+  "motion": {
+    "pastimes": [
+      "reading",
+      "idle-full",
+      "working-calm"
+    ],
+    "personality": "quiet",
+    "bindings": {
+      "compacting": "reading"
+    },
+    "strips": {
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "celebrating": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "petted": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "idle-full": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      }
+    }
+  },
+  "github": "caticat",
+  "author": "caticat",
+  "category": "character",
+  "tags": [
+    "sakiko",
+    "piano"
+  ],
+  "license": "Legacy fan art"
 }
