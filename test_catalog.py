@@ -29,6 +29,11 @@ class Review(unittest.TestCase):
             description=dict(zh='示例',en='Sample'),poses={k:'art.png' for k in catalog.BASE})
         Image.new('RGBA',(64,64),'blue').save(self.folder/'art.png')
         self.first = self.save()
+    def test_flight(self):
+        self.meta['poses']['falling'] = 'art.png'
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        with Image.open('review/demo-16.png') as sheet:
+            self.assertEqual(sheet.size,(640,900))
     def commit(self):
         catalog.git('add','-A','--','.',':!review')
         catalog.git('commit','-qm','test','--allow-empty')

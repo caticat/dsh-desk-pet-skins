@@ -8,7 +8,8 @@ warnings.simplefilter("error", Image.DecompressionBombWarning)
 MiB = 1024 * 1024
 BASE = 'idle-calm idle-full idle-anxious idle-critical thinking working-calm working-stressed waiting grabbed'.split()
 EXTRA = dict(sleeping='idle-calm', reading='thinking', executing='working-calm',
-             compacting='thinking', celebrating='idle-full', error='idle-anxious', petted='idle-calm')
+             compacting='thinking', celebrating='idle-full', error='idle-anxious', petted='idle-calm',
+             rising='grabbed', falling='grabbed', landing='idle-calm')
 LAYERS = 'tail ahoge body earL earR blink fxL fxR'.split()
 LEGACY = '7aaa48411ebac8716beb52b60012e3900ced973a'
 
@@ -146,10 +147,13 @@ def inspect(ref, name, base=None, author=None):
             check(getattr(im,'n_frames',1)*im.width*im.height <= 32000000, 'Too many pixels')
             im.load()
             images[path] = im.crop((0,0,im.height,im.height)).convert('RGBA').resize((144,144),Image.Resampling.LANCZOS)
-    sheet = Image.new('RGB',(640,720),'#f4f6fb')
+    keys = BASE + list(EXTRA)
+    if not any(k in poses or k in bindings or k in sequences for k in ('rising','falling','landing')):
+        keys = keys[:-3]
+    sheet = Image.new('RGB',(640,180*((len(keys)+3)//4)),'#f4f6fb')
     draw = ImageDraw.Draw(sheet)
     frames,report = [],[]
-    for i,key in enumerate(BASE + list(EXTRA)):
+    for i,key in enumerate(keys):
         layers = poses.get(bindings.get(key,key)) or poses[EXTRA[key]]
         tile = Image.new('RGBA',(144,144))
         for layer in LAYERS:
