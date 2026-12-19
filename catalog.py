@@ -89,7 +89,7 @@ def inspect(ref, name, base=None, author=None):
         if git('ls-tree', base, '--', name):
             old = read_manifest(tree(base, name))
             owner = old.get('github', 'caticat')
-            check(owner.lower() == author.lower(), 'Only the original author can update this ID')
+            check(owner.lower() == author.lower(), 'Pet ID taken. Only the original author can update it. Choose a different ID. / 宠物 ID 已占用，请更换 ID。')
             check(ver > version(old['version']), 'Increase version for updates')
     poses = m['poses']
     check(set(BASE) <= set(poses) <= set(BASE + list(EXTRA)), 'Expected 9 base poses and known optional poses only')
@@ -103,6 +103,13 @@ def inspect(ref, name, base=None, author=None):
             check(1 <= len(pool) <= 5, 'Invalid speech count')
             for line in pool:
                 check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
+    effects = m.get('motion',{}).get('effects',{})
+    check(isinstance(effects,dict) and set(effects)<=set(BASE+list(EXTRA)) and
+          all(v in ('none','stars','heart','sweat','steam','surprise') for v in effects.values()), 'Invalid effect')
+    decorations = m.get('motion',{}).get('decorations',{})
+    check(isinstance(decorations,dict) and set(decorations)<=set(poses) and
+          all(isinstance(v,list) and set(v)<={'fxL','fxR'} and isinstance(poses[k],dict) and
+              set(v)<=set(poses[k]) for k,v in decorations.items()), 'Invalid decoration layer')
     bindings = m.get('motion',{}).get('bindings',{})
     check(isinstance(bindings,dict) and set(bindings) <= set(BASE + list(EXTRA)) and
           all(v in poses for v in bindings.values()), 'Invalid pose binding')
@@ -196,6 +203,14 @@ def review(base, head, author, out):
     ids = {p.split('/')[0] for p in paths}
     check(len(ids)==1 and all('/' in p for p in paths), 'Submit one skin only')
     name = ids.pop()
+    check(valid_id(name), 'Invalid or reserved pet ID. Choose a different ID. / 请更换宠物 ID。')
+    # A new ID may have been taken after this branch was created.
+    ancestor = git('merge-base',base,head).decode().strip()
+    current = git('ls-tree',base,'--',name)
+    if current:
+        original = git('ls-tree',ancestor,'--',name)
+        check(original, 'Pet ID already exists. Choose a different ID. / 宠物 ID 已被占用，请更换 ID。')
+        check(original == current, 'Skin changed on main. Rebase before updating. / 皮肤已更新，请同步最新版本。')
     item,sheet,thumb,frames,report = inspect(head,name,base,author)
     out.mkdir(exist_ok=True)
     preview_roll(out,name,frames)

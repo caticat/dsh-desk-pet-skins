@@ -29,6 +29,19 @@ class Review(unittest.TestCase):
             description=dict(zh='示例',en='Sample'),poses={k:'art.png' for k in catalog.BASE})
         Image.new('RGBA',(64,64),'blue').save(self.folder/'art.png')
         self.first = self.save()
+    def test_id_race(self):
+        catalog.git('checkout','-qb','another',self.base)
+        self.folder.mkdir()
+        Image.new('RGBA',(64,64),'green').save(self.folder/'art.png')
+        self.meta['version']='2.0.0'
+        with self.assertRaisesRegex(ValueError,'ID already exists'):
+            catalog.review(self.first,self.save(),'alice',Path('review'))
+    def test_effect(self):
+        self.meta['motion']={'effects':{'reading':'heart'}}
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        self.meta['motion']['effects']['reading']='unrecognized'
+        with self.assertRaisesRegex(ValueError,'Invalid effect'):
+            catalog.review(self.base,self.save(),'alice',Path('review'))
     def test_flight(self):
         self.meta['poses']['falling'] = 'art.png'
         catalog.review(self.base,self.save(),'alice',Path('review'))
