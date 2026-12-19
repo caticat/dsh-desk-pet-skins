@@ -1,6 +1,6 @@
 name: Review skin
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Never check out a PR, run its scripts or use its workflow definitions.
+      # Read the validator from the base commit. Inspect proposed assets only as Git blobs.
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
