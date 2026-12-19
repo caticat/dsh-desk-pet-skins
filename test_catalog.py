@@ -43,6 +43,15 @@ class Review(unittest.TestCase):
         entry = json.loads(Path('catalog.json').read_bytes())['skins'][0]
         self.assertEqual(entry['revision'],self.first)
         self.assertTrue(Path('previews/demo-16.png').exists())
+        self.assertTrue(Path('previews/demo-poses.gif').exists())
+        self.assertTrue(Path('.github/alignment.txt').exists())
+    def test_sequence(self):
+        seq = {'start':['thinking'],'fps':4}
+        self.meta['motion'] = {'sequences':{'reading':seq}}
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        seq['loop'] = ['missing']
+        with self.assertRaisesRegex(ValueError,'timeline'):
+            catalog.review(self.base,self.save(),'alice',Path('review'))
     def test_updates(self):
         self.meta['author'] = 'New'
         with self.assertRaisesRegex(ValueError,'Increase version'):

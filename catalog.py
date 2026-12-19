@@ -105,6 +105,17 @@ def inspect(ref, name, base=None, author=None):
     bindings = m.get('motion',{}).get('bindings',{})
     check(isinstance(bindings,dict) and set(bindings) <= set(BASE + list(EXTRA)) and
           all(v in poses for v in bindings.values()), 'Invalid pose binding')
+    sequences = m.get('motion',{}).get('sequences',{})
+    check(isinstance(sequences,dict) and set(sequences) <= set(BASE+list(EXTRA)), 'Invalid event')
+    for key,seq in sequences.items():
+        check(isinstance(seq,dict) and set(seq) <= {'start','loop','end','repeat','variants','fps'},'Invalid phase')
+        check(type(seq.get('fps',4)) is int and 1 <= seq.get('fps',4) <= 12, 'Invalid timeline speed')
+        for stage,frames in seq.items():
+            if stage != 'fps':
+                check(isinstance(frames,list) and len(frames)<=24 and all(p in poses for p in frames), 'Invalid timeline frame')
+    minimum = m.get('minPluginVersion','2.0.0' if sequences else '0.3.0')
+    version(minimum)
+    check(not sequences or version(minimum)>=(2,0,0), 'Timeline requires plugin 2.0.0')
     strips = m.get('motion',{}).get('strips',{})
     check(set(strips) <= set(poses), 'Missing animated pose')
     uses = {}
@@ -137,12 +148,26 @@ def inspect(ref, name, base=None, author=None):
             images[path] = im.crop((0,0,im.height,im.height)).convert('RGBA').resize((144,144),Image.Resampling.LANCZOS)
     sheet = Image.new('RGB',(640,720),'#f4f6fb')
     draw = ImageDraw.Draw(sheet)
+    frames,report = [],[]
     for i,key in enumerate(BASE + list(EXTRA)):
         layers = poses.get(bindings.get(key,key)) or poses[EXTRA[key]]
         tile = Image.new('RGBA',(144,144))
         for layer in LAYERS:
             if layer in layers and (layer != 'blink' or key == 'sleeping'):
                 tile.alpha_composite(images[layers[layer]])
+        body = images[layers['body']].getchannel('A').point(lambda v: 255 if v>=32 else 0).getbbox()
+        check(body is not None,'Invisible body '+key)
+        l,t,r,b = body
+        if not i:
+            center,height,floor = (l+r)/2,b-t,b
+        if abs((l+r)/2-center)>14 or abs(b-floor)>14 or abs(b-t-height)>height*.2:
+            report.append(key+' check scale/position '+str(body))
+        if l==0 or t==0 or r==144 or b==144:
+            report.append(key+' artwork touches canvas edge')
+        card = Image.new('RGB',(160,180),'#f4f6fb')
+        card.paste(tile,(8,4),tile)
+        ImageDraw.Draw(card).text((8,152),key,fill='#152448')
+        frames.append(card)
         x,y = i%4*160+8, i//4*180+4
         sheet.paste(tile,(x,y),tile)
         draw.text((x,y+147),key+(' *' if key not in poses else ''),fill='#152448')
@@ -152,9 +177,13 @@ def inspect(ref, name, base=None, author=None):
     thumb.save(buf,'PNG')
     check(len(buf.getvalue()) <= 131072,'Thumbnail too large')
     item = {k:m[k] for k in ('id','name','description','version','github','author','category','tags','license')}
+    item.update(minPluginVersion=minimum,sequenceCount=len(sequences),animatedPreview=True)
     item.update(poseCount=len(poses), stripCount=len(strips), revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
                 updated=int(git('log','-1','--format=%ct',rev)))
-    return item, sheet, buf.getvalue()
+    return item, sheet, buf.getvalue(),frames,report
+
+def preview_roll(out,name,frames):
+    frames[0].save(out/(name+'-poses.gif'),save_all=True,append_images=frames[1:],duration=650,loop=0)
 
 def review(base, head, author, out):
     for ref in (base,head):
@@ -163,8 +192,10 @@ def review(base, head, author, out):
     ids = {p.split('/')[0] for p in paths}
     check(len(ids)==1 and all('/' in p for p in paths), 'Submit one skin only')
     name = ids.pop()
-    item,sheet,thumb = inspect(head,name,base,author)
+    item,sheet,thumb,frames,report = inspect(head,name,base,author)
     out.mkdir(exist_ok=True)
+    preview_roll(out,name,frames)
+    (out/'alignment.txt').write_text('\n'.join(report) or 'No alignment warnings',encoding='utf-8')
     sheet.save(out/(name+'-16.png'))
     (out/(name+'.png')).write_bytes(thumb)
     speech = read_manifest(tree(head,name)).get('speech',{})
@@ -177,7 +208,8 @@ def publish():
     for name in sorted(entries('ls-tree','-dz','--name-only','HEAD')):
         if name in ['previews','.github']:
             continue
-        item,sheet,thumb = inspect('HEAD',name)
+        item,sheet,thumb,frames,_ = inspect('HEAD',name)
+        preview_roll(Path('previews'),name,frames)
         items.append(item)
         sheet.save('previews/'+name+'-16.png')
         Path('previews',name+'.png').write_bytes(thumb)

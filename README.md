@@ -17,3 +17,9 @@
 Open one PR per skin against main. Only include the ID folder with its manifest and referenced artwork. The GitHub login must match the contributor. Updates require the original account and a higher x.y.z version. Include bilingual names and descriptions, author, category, tags, license and permission confirmation. Optional bilingual speech is reviewed with the artwork.
 
 Maintainers should check the review artifact and redistribution rights before merging. The main workflow rebuilds the catalog and previews. Local checks use Python 3.13 with Pillow 13.0.0. Run `python test_catalog.py` for tests or `python catalog.py` to rebuild from committed assets.
+
+## Timeline review / 时间轴审核
+
+For 2.0 timelines set minPluginVersion to 2.0.0. Check the PR artifact for alignment.txt, the pose grid, the animated GIF contact sheet and speech.json. Check timing in the plugin as well. The published catalog exposes minimum version and preview availability.
+
+动作序列需要插件 2.0.0。审核时请检查姿态总览、GIF 轮播、台词和位置检查报告。高度或基线变化可能来自角色主动移动，请结合实际动作判断。轮播使用每个姿态的首帧，实际时间轴请在插件内播放。
