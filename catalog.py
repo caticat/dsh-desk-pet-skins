@@ -73,7 +73,15 @@ def inspect(ref, name, base=None, author=None):
     check(m['category'] in ['character','animal','fantasy','other'], 'Bad category')
     check(isinstance(m['tags'], list) and len(m['tags']) <= 6 and all(text(t,20) for t in m['tags']), 'Bad tags')
     ver = version(m['version'])
-    if rev != LEGACY:
+    # Preserve the original fan-art notice only for the unchanged legacy artwork.
+    # New contributors, replacement drawings and other skins need explicit permission.
+    legacy_art = False
+    if name == 'sakiko' and m['github'] == 'caticat' and m['license'] == 'Legacy fan art':
+        old_files = tree(LEGACY,name)
+        legacy_art = all(files.get(k) == oid for k,oid in old_files.items() if k != 'manifest.json')
+        if legacy_art and rev != LEGACY:
+            print('Legacy fan art: maintainer must review permissions and additional effects before merging.')
+    if not legacy_art:
         check(m.get('rightsConfirmed') is True, 'Confirm redistribution rights')
     if base:
         check(m['github'].lower() == author.lower(), 'GitHub login must match PR author')
@@ -89,8 +97,14 @@ def inspect(ref, name, base=None, author=None):
     check(isinstance(speech, dict) and set(speech) <= {'zh','en'}, 'Invalid speech language')
     for lines in speech.values():
         check(isinstance(lines, dict) and set(lines) <= events, 'Invalid speech event')
-        for line in lines.values():
-            check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
+        for value in lines.values():
+            pool = value if isinstance(value, list) else [value]
+            check(1 <= len(pool) <= 5, 'Invalid speech count')
+            for line in pool:
+                check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
+    bindings = m.get('motion',{}).get('bindings',{})
+    check(isinstance(bindings,dict) and set(bindings) <= set(BASE + list(EXTRA)) and
+          all(v in poses for v in bindings.values()), 'Invalid pose binding')
     strips = m.get('motion',{}).get('strips',{})
     check(set(strips) <= set(poses), 'Missing animated pose')
     uses = {}
@@ -124,7 +138,7 @@ def inspect(ref, name, base=None, author=None):
     sheet = Image.new('RGB',(640,720),'#f4f6fb')
     draw = ImageDraw.Draw(sheet)
     for i,key in enumerate(BASE + list(EXTRA)):
-        layers = poses.get(key) or poses[EXTRA[key]]
+        layers = poses.get(bindings.get(key,key)) or poses[EXTRA[key]]
         tile = Image.new('RGBA',(144,144))
         for layer in LAYERS:
             if layer in layers and (layer != 'blink' or key == 'sleeping'):
@@ -138,7 +152,7 @@ def inspect(ref, name, base=None, author=None):
     thumb.save(buf,'PNG')
     check(len(buf.getvalue()) <= 131072,'Thumbnail too large')
     item = {k:m[k] for k in ('id','name','description','version','github','author','category','tags','license')}
-    item.update(revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
+    item.update(poseCount=len(poses), stripCount=len(strips), revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
                 updated=int(git('log','-1','--format=%ct',rev)))
     return item, sheet, buf.getvalue()
 

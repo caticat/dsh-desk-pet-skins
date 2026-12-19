@@ -54,13 +54,19 @@ class Review(unittest.TestCase):
         self.meta['github'] = 'alice'
         catalog.review(self.first,self.save(),'alice',Path('review'))
     def test_speech(self):
-        self.meta['speech'] = {'zh':{'hello':'嗨'}, 'en':{'petted':'Hi'}}
+        self.meta['speech'] = {'zh':{'hello':['嗨','你好']}, 'en':{'petted':'Hi'}}
         catalog.review(self.base,self.save(),'alice',Path('review'))
         self.assertEqual(json.loads(Path('review/speech.json').read_bytes()),self.meta['speech'])
-        for lines in [{'unknown':'a'}, {'hello':'x'*33}, {'hello':'😀'*17}, {'hello':4}]:
+        for lines in [{'unknown':'a'}, {'hello':'x'*33}, {'hello':'😀'*17}, {'hello':4},{'hello':['x']*6}]:
             self.meta['speech'] = {'en':lines}
             with self.assertRaisesRegex(ValueError,'speech'):
                 catalog.review(self.base,self.save(),'alice',Path('review'))
+    def test_bindings(self):
+        self.meta['motion'] = {'bindings':{'celebrating':'waiting'}}
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        self.meta['motion']['bindings']['celebrating'] = 'unknown'
+        with self.assertRaisesRegex(ValueError,'binding'):
+            catalog.review(self.base,self.save(),'alice',Path('review'))
     def test_owner(self):
         with self.assertRaisesRegex(ValueError,'PR author'):
             catalog.review(self.base,self.first,'bob',Path('review'))
