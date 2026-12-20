@@ -193,6 +193,7 @@ def inspect(ref, name, base=None, author=None):
     thumb.save(buf,'PNG')
     check(len(buf.getvalue()) <= 131072,'Thumbnail too large')
     item = {k:m[k] for k in ('id','name','description','version','github','author','category','tags','license')}
+    item['fallbacks'] = {k:v for k,v in EXTRA.items() if k not in poses}
     item.update(minPluginVersion=minimum,sequenceCount=len(sequences),animatedPreview=True)
     item.update(poseCount=len(poses), stripCount=len(strips), revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
                 updated=int(git('log','-1','--format=%ct',rev)))

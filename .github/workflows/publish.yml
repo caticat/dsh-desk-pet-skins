@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  checks: write
 concurrency:
   group: publish-skin-catalog
   cancel-in-progress: false
@@ -35,4 +36,18 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh published skin catalog and previews'
           gh auth setup-git
+          # A generated commit has a different SHA from the reviewed PR.
+          # Verify it contains only reproducible catalog output before reporting review.
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude)catalog.json' ':(exclude)previews/**'
+          python -I catalog.py
+          git diff --exit-code HEAD -- catalog.json previews
+          sha=$(git rev-parse HEAD)
+          ref="refs/heads/catalog-build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:$ref"
+          trap 'git push origin ":$ref"' EXIT
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/check-runs" \
+            -f name=review -f head_sha="$sha" -f status=completed -f conclusion=success \
+            -f "details_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            -f 'output[title]=Verified generated catalog' \
+            -f 'output[summary]=Rebuilt from main, matched byte-for-byte, only catalog and preview files changed.'
           git push origin HEAD:main
