@@ -103,7 +103,12 @@ def inspect(ref, name, base=None, author=None):
             check(1 <= len(pool) <= 5, 'Invalid speech count')
             for line in pool:
                 check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
-    effects = m.get('motion',{}).get('effects',{})
+    motion = m.get('motion',{})
+    check(isinstance(motion,dict),'Invalid motion')
+    for key,low,high in [('seat',50,100),('sway',0,2)]:
+        if key in motion:
+            check(type(motion[key]) in (int,float) and low <= motion[key] <= high, 'Invalid motion.'+key)
+    effects = motion.get('effects',{})
     check(isinstance(effects,dict) and set(effects)<=set(BASE+list(EXTRA)) and
           all(v in ('none','stars','heart','sweat','steam','surprise') for v in effects.values()), 'Invalid effect')
     decorations = m.get('motion',{}).get('decorations',{})
