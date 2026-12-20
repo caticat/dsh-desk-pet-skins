@@ -18,6 +18,11 @@
         "sakiko"
       ],
       "license": "Legacy fan art",
+      "fallbacks": {
+        "rising": "grabbed",
+        "falling": "grabbed",
+        "landing": "idle-calm"
+      },
       "minPluginVersion": "0.3.0",
       "sequenceCount": 0,
       "animatedPreview": true,
