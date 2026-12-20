@@ -8,7 +8,8 @@ warnings.simplefilter("error", Image.DecompressionBombWarning)
 MiB = 1024 * 1024
 BASE = 'idle-calm idle-full idle-anxious idle-critical thinking working-calm working-stressed waiting grabbed'.split()
 EXTRA = dict(sleeping='idle-calm', reading='thinking', executing='working-calm',
-             compacting='thinking', celebrating='idle-full', error='idle-anxious', petted='idle-calm')
+             compacting='thinking', celebrating='idle-full', error='idle-anxious', petted='idle-calm',
+             rising='grabbed', falling='grabbed', landing='idle-calm')
 LAYERS = 'tail ahoge body earL earR blink fxL fxR'.split()
 LEGACY = '7aaa48411ebac8716beb52b60012e3900ced973a'
 
@@ -88,7 +89,7 @@ def inspect(ref, name, base=None, author=None):
         if git('ls-tree', base, '--', name):
             old = read_manifest(tree(base, name))
             owner = old.get('github', 'caticat')
-            check(owner.lower() == author.lower(), 'Only the original author can update this ID')
+            check(owner.lower() == author.lower(), 'Pet ID taken. Only the original author can update it. Choose a different ID. / 宠物 ID 已占用，请更换 ID。')
             check(ver > version(old['version']), 'Increase version for updates')
     poses = m['poses']
     check(set(BASE) <= set(poses) <= set(BASE + list(EXTRA)), 'Expected 9 base poses and known optional poses only')
@@ -102,9 +103,32 @@ def inspect(ref, name, base=None, author=None):
             check(1 <= len(pool) <= 5, 'Invalid speech count')
             for line in pool:
                 check(text(line, 32) and len(line.encode('utf-16-le')) <= 64, 'Invalid speech text')
+    motion = m.get('motion',{})
+    check(isinstance(motion,dict),'Invalid motion')
+    for key,low,high in [('seat',50,100),('sway',0,2)]:
+        if key in motion:
+            check(type(motion[key]) in (int,float) and low <= motion[key] <= high, 'Invalid motion.'+key)
+    effects = motion.get('effects',{})
+    check(isinstance(effects,dict) and set(effects)<=set(BASE+list(EXTRA)) and
+          all(v in ('none','stars','heart','sweat','steam','surprise') for v in effects.values()), 'Invalid effect')
+    decorations = m.get('motion',{}).get('decorations',{})
+    check(isinstance(decorations,dict) and set(decorations)<=set(poses) and
+          all(isinstance(v,list) and set(v)<={'fxL','fxR'} and isinstance(poses[k],dict) and
+              set(v)<=set(poses[k]) for k,v in decorations.items()), 'Invalid decoration layer')
     bindings = m.get('motion',{}).get('bindings',{})
     check(isinstance(bindings,dict) and set(bindings) <= set(BASE + list(EXTRA)) and
           all(v in poses for v in bindings.values()), 'Invalid pose binding')
+    sequences = m.get('motion',{}).get('sequences',{})
+    check(isinstance(sequences,dict) and set(sequences) <= set(BASE+list(EXTRA)), 'Invalid event')
+    for key,seq in sequences.items():
+        check(isinstance(seq,dict) and set(seq) <= {'start','loop','end','repeat','variants','fps'},'Invalid phase')
+        check(type(seq.get('fps',4)) is int and 1 <= seq.get('fps',4) <= 12, 'Invalid timeline speed')
+        for stage,frames in seq.items():
+            if stage != 'fps':
+                check(isinstance(frames,list) and len(frames)<=24 and all(p in poses for p in frames), 'Invalid timeline frame')
+    minimum = m.get('minPluginVersion','2.0.0' if sequences else '0.3.0')
+    version(minimum)
+    check(not sequences or version(minimum)>=(2,0,0), 'Timeline requires plugin 2.0.0')
     strips = m.get('motion',{}).get('strips',{})
     check(set(strips) <= set(poses), 'Missing animated pose')
     uses = {}
@@ -135,14 +159,31 @@ def inspect(ref, name, base=None, author=None):
             check(getattr(im,'n_frames',1)*im.width*im.height <= 32000000, 'Too many pixels')
             im.load()
             images[path] = im.crop((0,0,im.height,im.height)).convert('RGBA').resize((144,144),Image.Resampling.LANCZOS)
-    sheet = Image.new('RGB',(640,720),'#f4f6fb')
+    keys = BASE + list(EXTRA)
+    if not any(k in poses or k in bindings or k in sequences for k in ('rising','falling','landing')):
+        keys = keys[:-3]
+    sheet = Image.new('RGB',(640,180*((len(keys)+3)//4)),'#f4f6fb')
     draw = ImageDraw.Draw(sheet)
-    for i,key in enumerate(BASE + list(EXTRA)):
+    frames,report = [],[]
+    for i,key in enumerate(keys):
         layers = poses.get(bindings.get(key,key)) or poses[EXTRA[key]]
         tile = Image.new('RGBA',(144,144))
         for layer in LAYERS:
             if layer in layers and (layer != 'blink' or key == 'sleeping'):
                 tile.alpha_composite(images[layers[layer]])
+        body = images[layers['body']].getchannel('A').point(lambda v: 255 if v>=32 else 0).getbbox()
+        check(body is not None,'Invisible body '+key)
+        l,t,r,b = body
+        if not i:
+            center,height,floor = (l+r)/2,b-t,b
+        if abs((l+r)/2-center)>14 or abs(b-floor)>14 or abs(b-t-height)>height*.2:
+            report.append(key+' check scale/position '+str(body))
+        if l==0 or t==0 or r==144 or b==144:
+            report.append(key+' artwork touches canvas edge')
+        card = Image.new('RGB',(160,180),'#f4f6fb')
+        card.paste(tile,(8,4),tile)
+        ImageDraw.Draw(card).text((8,152),key,fill='#152448')
+        frames.append(card)
         x,y = i%4*160+8, i//4*180+4
         sheet.paste(tile,(x,y),tile)
         draw.text((x,y+147),key+(' *' if key not in poses else ''),fill='#152448')
@@ -152,9 +193,13 @@ def inspect(ref, name, base=None, author=None):
     thumb.save(buf,'PNG')
     check(len(buf.getvalue()) <= 131072,'Thumbnail too large')
     item = {k:m[k] for k in ('id','name','description','version','github','author','category','tags','license')}
+    item.update(minPluginVersion=minimum,sequenceCount=len(sequences),animatedPreview=True)
     item.update(poseCount=len(poses), stripCount=len(strips), revision=rev, thumbnail=base64.b64encode(buf.getvalue()).decode(),
                 updated=int(git('log','-1','--format=%ct',rev)))
-    return item, sheet, buf.getvalue()
+    return item, sheet, buf.getvalue(),frames,report
+
+def preview_roll(out,name,frames):
+    frames[0].save(out/(name+'-poses.gif'),save_all=True,append_images=frames[1:],duration=650,loop=0)
 
 def review(base, head, author, out):
     for ref in (base,head):
@@ -163,8 +208,18 @@ def review(base, head, author, out):
     ids = {p.split('/')[0] for p in paths}
     check(len(ids)==1 and all('/' in p for p in paths), 'Submit one skin only')
     name = ids.pop()
-    item,sheet,thumb = inspect(head,name,base,author)
+    check(valid_id(name), 'Invalid or reserved pet ID. Choose a different ID. / 请更换宠物 ID。')
+    # A new ID may have been taken after this branch was created.
+    ancestor = git('merge-base',base,head).decode().strip()
+    current = git('ls-tree',base,'--',name)
+    if current:
+        original = git('ls-tree',ancestor,'--',name)
+        check(original, 'Pet ID already exists. Choose a different ID. / 宠物 ID 已被占用，请更换 ID。')
+        check(original == current, 'Skin changed on main. Rebase before updating. / 皮肤已更新，请同步最新版本。')
+    item,sheet,thumb,frames,report = inspect(head,name,base,author)
     out.mkdir(exist_ok=True)
+    preview_roll(out,name,frames)
+    (out/'alignment.txt').write_text('\n'.join(report) or 'No alignment warnings',encoding='utf-8')
     sheet.save(out/(name+'-16.png'))
     (out/(name+'.png')).write_bytes(thumb)
     speech = read_manifest(tree(head,name)).get('speech',{})
@@ -177,7 +232,8 @@ def publish():
     for name in sorted(entries('ls-tree','-dz','--name-only','HEAD')):
         if name in ['previews','.github']:
             continue
-        item,sheet,thumb = inspect('HEAD',name)
+        item,sheet,thumb,frames,_ = inspect('HEAD',name)
+        preview_roll(Path('previews'),name,frames)
         items.append(item)
         sheet.save('previews/'+name+'-16.png')
         Path('previews',name+'.png').write_bytes(thumb)

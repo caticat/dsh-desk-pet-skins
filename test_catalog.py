@@ -29,6 +29,24 @@ class Review(unittest.TestCase):
             description=dict(zh='示例',en='Sample'),poses={k:'art.png' for k in catalog.BASE})
         Image.new('RGBA',(64,64),'blue').save(self.folder/'art.png')
         self.first = self.save()
+    def test_id_race(self):
+        catalog.git('checkout','-qb','another',self.base)
+        self.folder.mkdir()
+        Image.new('RGBA',(64,64),'green').save(self.folder/'art.png')
+        self.meta['version']='2.0.0'
+        with self.assertRaisesRegex(ValueError,'ID already exists'):
+            catalog.review(self.first,self.save(),'alice',Path('review'))
+    def test_effect(self):
+        self.meta['motion']={'effects':{'reading':'heart'}}
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        self.meta['motion']['effects']['reading']='unrecognized'
+        with self.assertRaisesRegex(ValueError,'Invalid effect'):
+            catalog.review(self.base,self.save(),'alice',Path('review'))
+    def test_flight(self):
+        self.meta['poses']['falling'] = 'art.png'
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        with Image.open('review/demo-16.png') as sheet:
+            self.assertEqual(sheet.size,(640,900))
     def commit(self):
         catalog.git('add','-A','--','.',':!review')
         catalog.git('commit','-qm','test','--allow-empty')
@@ -43,6 +61,15 @@ class Review(unittest.TestCase):
         entry = json.loads(Path('catalog.json').read_bytes())['skins'][0]
         self.assertEqual(entry['revision'],self.first)
         self.assertTrue(Path('previews/demo-16.png').exists())
+        self.assertTrue(Path('previews/demo-poses.gif').exists())
+        self.assertTrue(Path('.github/alignment.txt').exists())
+    def test_sequence(self):
+        seq = {'start':['thinking'],'fps':4}
+        self.meta['motion'] = {'sequences':{'reading':seq}}
+        catalog.review(self.base,self.save(),'alice',Path('review'))
+        seq['loop'] = ['missing']
+        with self.assertRaisesRegex(ValueError,'timeline'):
+            catalog.review(self.base,self.save(),'alice',Path('review'))
     def test_updates(self):
         self.meta['author'] = 'New'
         with self.assertRaisesRegex(ValueError,'Increase version'):
