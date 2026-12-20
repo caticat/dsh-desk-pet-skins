@@ -5,16 +5,17 @@
     "en": "Sakiko Togawa"
   },
   "description": {
-    "zh": "校服小祥 · 16 态，读书、弹琴、打盹和摸头",
-    "en": "16 poses · books, piano, naps and head pats"
+    "zh": "校服小祥 · 19 态，眨眼、翻书、弹琴与轻轻落地",
+    "en": "19 poses · blinks, page turns, piano and soft landings"
   },
   "renderer": "layers",
   "overhang": 0.26,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "preview": "idle-calm.png",
   "poses": {
     "idle-calm": {
-      "body": "idle-calm.png"
+      "body": "idle-calm.png",
+      "blink": "blink.png"
     },
     "idle-full": {
       "body": "idle-full.png",
@@ -34,7 +35,8 @@
       "fxL": "notes.png"
     },
     "working-stressed": {
-      "body": "working-stressed.png"
+      "body": "working-stressed.png",
+      "fxL": "working-stressed-clip.png"
     },
     "waiting": {
       "body": "waiting.png"
@@ -46,10 +48,12 @@
       "body": "sleeping.png"
     },
     "reading": {
-      "body": "reading.png"
+      "body": "reading.png",
+      "fxL": "reading-clip.png"
     },
     "executing": {
-      "body": "executing.png"
+      "body": "executing.png",
+      "fxL": "executing-clip.png"
     },
     "compacting": {
       "body": "compacting.png"
@@ -64,6 +68,17 @@
     "petted": {
       "body": "petted.png",
       "fxL": "hearts.png"
+    },
+    "rising": {
+      "body": "rising.png"
+    },
+    "falling": {
+      "body": "falling.png"
+    },
+    "landing": {
+      "body": "idle-calm.png",
+      "blink": "blink.png",
+      "fxL": "landing-clip.png"
     }
   },
   "speech": {
@@ -173,15 +188,14 @@
     }
   },
   "motion": {
+    "seat": 76,
+    "sway": 0.8,
     "pastimes": [
       "reading",
       "idle-full",
       "working-calm"
     ],
     "personality": "quiet",
-    "bindings": {
-      "compacting": "reading"
-    },
     "strips": {
       "working-calm": {
         "layer": "fxL",
@@ -202,7 +216,54 @@
         "layer": "fxL",
         "frames": 16,
         "fps": 8
+      },
+      "rising": {
+        "layer": "body",
+        "frames": 8,
+        "fps": 16
+      },
+      "falling": {
+        "layer": "body",
+        "frames": 8,
+        "fps": 13
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 9
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 14
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 10
+      },
+      "landing": {
+        "layer": "fxL",
+        "frames": 8,
+        "fps": 24
       }
+    },
+    "decorations": {
+      "idle-full": [
+        "fxL"
+      ],
+      "working-calm": [
+        "fxL"
+      ],
+      "celebrating": [
+        "fxL"
+      ],
+      "petted": [
+        "fxL"
+      ],
+      "landing": [
+        "fxL"
+      ]
     }
   },
   "github": "caticat",
@@ -212,5 +273,6 @@
     "sakiko",
     "piano"
   ],
-  "license": "Legacy fan art"
+  "license": "Legacy fan art",
+  "minPluginVersion": "2.1.0"
 }
