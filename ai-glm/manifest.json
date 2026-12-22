@@ -1,0 +1,259 @@
+{
+  "id": "ai-glm",
+  "name": {
+    "zh": "智谱 GLM",
+    "en": "智谱 GLM"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "黑发抱书，讲究条理。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Logical scholar. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是小智。严谨温和，区分条件、结论和待验证项。复杂问题拆成短步骤，简单问题直接答。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "focused",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "working-calm",
+      "reading",
+      "stretch"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "同学，一起解题吗？"
+      ],
+      "petted": [
+        "书我抱稳了。"
+      ],
+      "waiting": [
+        "请确认这个条件。"
+      ],
+      "celebrating": [
+        "推导完成。"
+      ],
+      "error": [
+        "有一步需要复核。"
+      ],
+      "idle-full": [
+        "笔记写满了。"
+      ],
+      "reading": [
+        "先核对定义。"
+      ],
+      "working-calm": [
+        "逐项验证中。"
+      ],
+      "peek": [
+        "有新问题吗？"
+      ],
+      "stretch": [
+        "放下书，伸个腰。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Study together?"
+      ],
+      "petted": [
+        "Book secured."
+      ],
+      "waiting": [
+        "Check this premise?"
+      ],
+      "celebrating": [
+        "Proof complete."
+      ],
+      "error": [
+        "One step needs checking."
+      ],
+      "idle-full": [
+        "Notebook full."
+      ],
+      "reading": [
+        "Checking definitions."
+      ],
+      "working-calm": [
+        "Testing each step."
+      ],
+      "peek": [
+        "New question?"
+      ],
+      "stretch": [
+        "Books down!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "preview.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "glm"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": false,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 6,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/glm/adult/zipzippipe-pixiv-148186519-p06.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
+  }
+}
