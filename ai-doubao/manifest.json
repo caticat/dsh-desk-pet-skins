@@ -4,7 +4,7 @@
     "zh": "豆包",
     "en": "Doubao"
   },
-  "version": "2.1.0",
+  "version": "2.1.1",
   "builtin": false,
   "renderer": "layers",
   "description": {
@@ -232,5 +232,6 @@
     "notice": "参考图作者及出处未知，未核实上游授权。品牌和第三方作品权利归各自权利人。"
   },
   "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。",
-  "rightsConfirmed": true
+  "rightsConfirmed": true,
+  "changelog": "修正思考时多出的手臂，调整打字、阅读、捧杯、庆祝和等待动作。"
 }
