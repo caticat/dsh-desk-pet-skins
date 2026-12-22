@@ -27,3 +27,7 @@ For 2.0 timelines set minPluginVersion to 2.0.0. Check the PR artifact for align
 2.1.0 支持可选的 rising（上升）、falling（下落）和 landing（着陆）。缺省分别使用 grabbed、grabbed、idle-calm。为兼容旧客户端，预览图仍沿用 -16.png 文件名。
 
 Since 2.1.0, rising and falling default to grabbed, and landing defaults to idle-calm. Preview grids retain the legacy filename.
+
+审核报告会比较轻松输出与高压输出的第一帧。若两者相同，请检查关闭动画时能否辨别状态。提示不阻止投稿。
+
+公开分发前请分别核对原画、角色设计、品牌标识的授权范围。可二创、可下载或没有标注版权均不足以单独确认可打包再分发。未确认的素材只在本地 drafts 目录保存，不进入商店目录。

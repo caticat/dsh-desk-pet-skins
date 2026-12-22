@@ -25,7 +25,7 @@ def entries(*args):
 
 def valid_id(name):
     return re.fullmatch('[a-z0-9][a-z0-9_-]{0,47}', name) and not re.fullmatch(
-        'slime|whale|whale-hoodie|previews|catalog-previews|con|prn|aux|nul|com[0-9]|lpt[0-9]', name)
+        'drafts|deepseek|slime|whale|whale-hoodie|previews|catalog-previews|con|prn|aux|nul|com[0-9]|lpt[0-9]', name)
 
 def version(v):
     check(isinstance(v, str) and re.fullmatch(r'(0|[1-9]\d{0,8})(\.(0|[1-9]\d{0,8})){2}', v), 'Use x.y.z')
@@ -171,6 +171,10 @@ def inspect(ref, name, base=None, author=None):
         for layer in LAYERS:
             if layer in layers and (layer != 'blink' or key == 'sleeping'):
                 tile.alpha_composite(images[layers[layer]])
+        if key == 'working-calm':
+            calm_frame = tile.tobytes()
+        if key == 'working-stressed' and tile.tobytes() == calm_frame:
+            report.append('working-stressed matches working-calm in the first frame. Check the difference at rest and with reduced motion.')
         body = images[layers['body']].getchannel('A').point(lambda v: 255 if v>=32 else 0).getbbox()
         check(body is not None,'Invisible body '+key)
         l,t,r,b = body
@@ -231,7 +235,7 @@ def publish():
     Path('previews').mkdir(exist_ok=True)
     items = []
     for name in sorted(entries('ls-tree','-dz','--name-only','HEAD')):
-        if name in ['previews','.github']:
+        if name in ['previews','.github','drafts']:
             continue
         item,sheet,thumb,frames,_ = inspect('HEAD',name)
         preview_roll(Path('previews'),name,frames)
