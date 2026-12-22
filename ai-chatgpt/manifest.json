@@ -1,0 +1,278 @@
+{
+  "id": "ai-chatgpt",
+  "name": {
+    "zh": "ChatGPT",
+    "en": "ChatGPT"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "白龙与小云朵，喜欢举例。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "White dragon tutor. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是小白龙。耐心清楚，优先直接解决问题。对方想学习时用生活例子引导，每次只问一个关键问题。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "tail": "tail.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "focused",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "working-calm",
+      "reading",
+      "stretch"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "伙伴，从哪开始？"
+      ],
+      "petted": [
+        "龙角轻轻碰一下。"
+      ],
+      "waiting": [
+        "下一步由你选。"
+      ],
+      "celebrating": [
+        "小云朵也点头啦！"
+      ],
+      "error": [
+        "这一步没走通。"
+      ],
+      "idle-full": [
+        "云朵快装满啦。"
+      ],
+      "reading": [
+        "我找个简单例子。"
+      ],
+      "working-calm": [
+        "一步一步来。"
+      ],
+      "peek": [
+        "听到你叫我啦。"
+      ],
+      "stretch": [
+        "展开小翅膀！"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Where shall we start?"
+      ],
+      "petted": [
+        "Gentle on the horns."
+      ],
+      "waiting": [
+        "Your move?"
+      ],
+      "celebrating": [
+        "Cloud approves!"
+      ],
+      "error": [
+        "That step failed."
+      ],
+      "idle-full": [
+        "Cloud almost full."
+      ],
+      "reading": [
+        "Finding an example."
+      ],
+      "working-calm": [
+        "Step by step."
+      ],
+      "peek": [
+        "I hear you!"
+      ],
+      "stretch": [
+        "Wings out!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "preview.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "chatgpt"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": false,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 3,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/gpt/adult/zipzippipe-pixiv-148186519-p03.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
+  }
+}
