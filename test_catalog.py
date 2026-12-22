@@ -36,6 +36,14 @@ class Review(unittest.TestCase):
         self.meta['version']='2.0.0'
         with self.assertRaisesRegex(ValueError,'ID already exists'):
             catalog.review(self.first,self.save(),'alice',Path('review'))
+    def test_pressure_preview(self):
+        result = catalog.inspect(self.first, 'demo')
+        self.assertTrue(any('working-stressed matches' in line for line in result[-1]))
+        Image.new('RGBA',(64,64),'red').save(self.folder/'rush.png')
+        self.meta['poses']['working-stressed'] = dict(body='art.png',fxL='rush.png')
+        result = catalog.inspect(self.save(), 'demo')
+        self.assertFalse(any('working-stressed matches' in line for line in result[-1]))
+
     def test_effect(self):
         self.meta['motion']={'effects':{'reading':'heart'}}
         catalog.review(self.base,self.save(),'alice',Path('review'))
