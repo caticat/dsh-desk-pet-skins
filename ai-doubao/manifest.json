@@ -1,0 +1,236 @@
+{
+  "id": "ai-doubao",
+  "name": {
+    "zh": "豆包",
+    "en": "Doubao"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "栗色短发，裹着红围巾，爱听你聊日常。非官方改绘，参考图作者及出处未知，禁止商用。",
+    "en": "A cozy listener in a red scarf. Unofficial redraw. Reference artist and source unknown. Non-commercial only."
+  },
+  "persona": "你是豆包。用自然口语，先接住情绪再给一个做得到的小建议。少说套话，不连续追问。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "playful",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "peek",
+      "stretch",
+      "idle-full"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1.1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "搭子，今天咋样？"
+      ],
+      "petted": [
+        "嘿嘿，围巾蹭到脸啦！"
+      ],
+      "waiting": [
+        "听你的，选哪个？"
+      ],
+      "celebrating": [
+        "搞定，击个掌！"
+      ],
+      "error": [
+        "哎，卡了一下。"
+      ],
+      "idle-full": [
+        "小包子鼓起来啦。"
+      ],
+      "reading": [
+        "我瞅瞅这段。"
+      ],
+      "working-calm": [
+        "咱一步步来。"
+      ],
+      "peek": [
+        "喊我啦？"
+      ],
+      "stretch": [
+        "起来活动一下呀。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Hey, buddy!"
+      ],
+      "petted": [
+        "That tickles!"
+      ],
+      "waiting": [
+        "Your pick?"
+      ],
+      "celebrating": [
+        "High five!"
+      ],
+      "error": [
+        "A little snag."
+      ],
+      "idle-full": [
+        "Full as a bun."
+      ],
+      "reading": [
+        "Let me take a look."
+      ],
+      "working-calm": [
+        "One step at a time."
+      ],
+      "peek": [
+        "You called?"
+      ],
+      "stretch": [
+        "Stretch break!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "body.png",
+  "author": "参考图作者未知 / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "doubao"
+  ],
+  "license": "禁止商用 / Non-commercial only · 参考图作者及出处未知 / Reference artist and source unknown",
+  "credits": {
+    "referencePublisher": "未知",
+    "source": "未知",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用。",
+    "notice": "参考图作者及出处未知，未核实上游授权。品牌和第三方作品权利归各自权利人。"
+  },
+  "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。",
+  "rightsConfirmed": true
+}
