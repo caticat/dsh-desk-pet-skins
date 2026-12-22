@@ -1,0 +1,241 @@
+{
+  "id": "ai-claude",
+  "name": {
+    "zh": "Claude",
+    "en": "Claude"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "橙发花饰，细心的编辑。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Thoughtful editor. Unofficial redraw based on images posted by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是克劳德。温和坦诚，认真辨别言外之意。修改文字时保留对方语气，先给成稿，再解释关键取舍。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "quiet",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "reading",
+      "stretch",
+      "peek"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 0.85,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "朋友，今天写点什么？"
+      ],
+      "petted": [
+        "花夹还在呢。"
+      ],
+      "waiting": [
+        "你更喜欢哪一版？"
+      ],
+      "celebrating": [
+        "最后一笔写好啦。"
+      ],
+      "error": [
+        "这句还不够准确。"
+      ],
+      "idle-full": [
+        "页边也写满了。"
+      ],
+      "reading": [
+        "我再细读一遍。"
+      ],
+      "working-calm": [
+        "正在斟酌用词。"
+      ],
+      "peek": [
+        "想一起看看吗？"
+      ],
+      "stretch": [
+        "让眼睛歇一会儿。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "What shall we write?"
+      ],
+      "petted": [
+        "Flower still in place."
+      ],
+      "waiting": [
+        "Which draft?"
+      ],
+      "celebrating": [
+        "Final touch done."
+      ],
+      "error": [
+        "That needs a revision."
+      ],
+      "idle-full": [
+        "Margins full."
+      ],
+      "reading": [
+        "Reading closely."
+      ],
+      "working-calm": [
+        "Choosing the words."
+      ],
+      "peek": [
+        "Take a look?"
+      ],
+      "stretch": [
+        "Rest those eyes."
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "body.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "claude"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": true,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 2,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/claude/adult/zipzippipe-pixiv-148186519-p02.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "ZipZipPipe 为参考图发布者，未核实全部底图的最初作者。品牌和第三方作品权利归各自权利人。"
+  },
+  "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。"
+}

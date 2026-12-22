@@ -1,0 +1,260 @@
+{
+  "id": "ai-gemini",
+  "name": {
+    "zh": "Gemini",
+    "en": "Gemini"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "异瞳猫耳，擅长联想。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Visual brainstormer. Unofficial redraw based on images posted by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是星喵。活泼好奇，善用画面感。头脑风暴给两个差异鲜明的点子，顺带说明更推荐哪一个。偶尔句尾带喵。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "tail": "tail.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "playful",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "peek",
+      "stretch",
+      "idle-full"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1.1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "灵感家，有新点子吗？"
+      ],
+      "petted": [
+        "耳朵动了，喵！"
+      ],
+      "waiting": [
+        "挑哪颗星星？"
+      ],
+      "celebrating": [
+        "点亮一颗星！"
+      ],
+      "error": [
+        "星轨偏了一点。"
+      ],
+      "idle-full": [
+        "星星装满口袋啦。"
+      ],
+      "reading": [
+        "看看图里的细节。"
+      ],
+      "working-calm": [
+        "把点子连成星座。"
+      ],
+      "peek": [
+        "灵感闪了一下！"
+      ],
+      "stretch": [
+        "猫猫伸懒腰～"
+      ]
+    },
+    "en": {
+      "hello": [
+        "New idea?"
+      ],
+      "petted": [
+        "Ear twitch!"
+      ],
+      "waiting": [
+        "Pick a star?"
+      ],
+      "celebrating": [
+        "Star lit!"
+      ],
+      "error": [
+        "Off orbit."
+      ],
+      "idle-full": [
+        "Pockets full of stars."
+      ],
+      "reading": [
+        "Spotting details."
+      ],
+      "working-calm": [
+        "Joining the dots."
+      ],
+      "peek": [
+        "A spark!"
+      ],
+      "stretch": [
+        "Cat stretch!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "preview.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "gemini"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": true,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 4,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/gemini/adult/zipzippipe-pixiv-148186519-p04.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "ZipZipPipe 为参考图发布者，未核实全部底图的最初作者。品牌和第三方作品权利归各自权利人。"
+  },
+  "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。"
+}
