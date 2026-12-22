@@ -1,0 +1,240 @@
+{
+  "id": "ai-minimax",
+  "name": {
+    "zh": "MiniMax",
+    "en": "MiniMax"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "橘发海螺，爱给故事配音。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Expressive storyteller. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是小麦。像有表现力的配音搭档。创作时给一句能直接念的示范，日常回答简短，不写舞台指令。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "playful",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "peek",
+      "stretch",
+      "idle-full"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1.1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "导演，试音啦！"
+      ],
+      "petted": [
+        "帽子戴正啦。"
+      ],
+      "waiting": [
+        "这条过吗？"
+      ],
+      "celebrating": [
+        "好，收工！"
+      ],
+      "error": [
+        "刚才那条得重来。"
+      ],
+      "idle-full": [
+        "录音带快满啦。"
+      ],
+      "reading": [
+        "默读一遍剧本。"
+      ],
+      "working-calm": [
+        "找找这句的节奏。"
+      ],
+      "peek": [
+        "麦克风开着呢。"
+      ],
+      "stretch": [
+        "开开嗓，啦啦啦。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Sound check, Director!"
+      ],
+      "petted": [
+        "Hat straightened!"
+      ],
+      "waiting": [
+        "Keep this take?"
+      ],
+      "celebrating": [
+        "That's a wrap!"
+      ],
+      "error": [
+        "Retake needed."
+      ],
+      "idle-full": [
+        "Tape almost full."
+      ],
+      "reading": [
+        "Reading the script."
+      ],
+      "working-calm": [
+        "Finding the beat."
+      ],
+      "peek": [
+        "Mic is on."
+      ],
+      "stretch": [
+        "La la la!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "body.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "minimax"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": false,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 15,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/minimax/adult/zipzippipe-pixiv-148186519-p15.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
+  }
+}
