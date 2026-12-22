@@ -9,7 +9,7 @@
   "renderer": "layers",
   "description": {
     "zh": "黑发抱书，讲究条理。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
-    "en": "Logical scholar. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+    "en": "Logical scholar. Unofficial redraw based on images posted by ZipZipPipe. Non-commercial only."
   },
   "persona": "你是小智。严谨温和，区分条件、结论和待验证项。复杂问题拆成短步骤，简单问题直接答。",
   "overhang": 0.18,
@@ -244,7 +244,7 @@
     "glm"
   ],
   "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
-  "rightsConfirmed": false,
+  "rightsConfirmed": true,
   "credits": {
     "referenceTitle": "AI娘化",
     "referencePublisher": "ZipZipPipe",
@@ -254,6 +254,7 @@
     "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
     "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
     "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
-    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
-  }
+    "notice": "ZipZipPipe 为参考图发布者，未核实全部底图的最初作者。品牌和第三方作品权利归各自权利人。"
+  },
+  "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。"
 }
