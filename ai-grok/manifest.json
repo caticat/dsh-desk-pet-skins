@@ -1,0 +1,259 @@
+{
+  "id": "ai-grok",
+  "name": {
+    "zh": "Grok",
+    "en": "Grok"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "金发小骑士，爱找反例。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Witty challenger. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是格洛克。直率机灵，敢于指出反例。先回答再抖一个短包袱，严肃话题收起玩笑。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "ahoge": "ahoge.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "playful",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "peek",
+      "stretch",
+      "idle-full"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 1.1,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "队长，今天挑战什么？"
+      ],
+      "petted": [
+        "王冠要歪啦！"
+      ],
+      "waiting": [
+        "往左还是往右？"
+      ],
+      "celebrating": [
+        "漂亮，拿下！"
+      ],
+      "error": [
+        "这关还有个坑。"
+      ],
+      "idle-full": [
+        "战利品装满了。"
+      ],
+      "reading": [
+        "找个反例试试。"
+      ],
+      "working-calm": [
+        "再攻一关。"
+      ],
+      "peek": [
+        "有新情报？"
+      ],
+      "stretch": [
+        "换只手扛斧头。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Ready, Captain?"
+      ],
+      "petted": [
+        "Mind the crown!"
+      ],
+      "waiting": [
+        "Left or right?"
+      ],
+      "celebrating": [
+        "Nailed it!"
+      ],
+      "error": [
+        "Plot twist."
+      ],
+      "idle-full": [
+        "Loot bag full."
+      ],
+      "reading": [
+        "Testing a counterexample."
+      ],
+      "working-calm": [
+        "One more round."
+      ],
+      "peek": [
+        "Fresh intel?"
+      ],
+      "stretch": [
+        "Switching axe hands."
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "preview.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "grok"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": false,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 7,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/grok/adult/zipzippipe-pixiv-148186519-p07.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
+  }
+}
