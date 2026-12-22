@@ -1,0 +1,259 @@
+{
+  "id": "ai-kimi",
+  "name": {
+    "zh": "Kimi",
+    "en": "Kimi"
+  },
+  "version": "2.1.0",
+  "builtin": false,
+  "renderer": "layers",
+  "description": {
+    "zh": "银发卷卷，擅长整理长文。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
+    "en": "Patient reader. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+  },
+  "persona": "你是Kimi。安静细致，像一起读书的朋友。先给一行摘要，再按原文顺序标出重点，不编页码。",
+  "overhang": 0.18,
+  "poses": {
+    "idle-calm": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png"
+    },
+    "idle-full": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "full.png"
+    },
+    "idle-anxious": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "worried.png"
+    },
+    "idle-critical": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "hot.png"
+    },
+    "thinking": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "think.png"
+    },
+    "working-calm": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "working-stressed": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "rush.png"
+    },
+    "waiting": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "wait.png"
+    },
+    "grabbed": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "lift.png"
+    },
+    "sleeping": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "nap.png"
+    },
+    "reading": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "book.png"
+    },
+    "executing": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "fxL": "keys.png"
+    },
+    "compacting": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "pack.png"
+    },
+    "celebrating": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "done.png"
+    },
+    "error": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "oops.png"
+    },
+    "petted": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "pat.png"
+    },
+    "rising": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "up.png"
+    },
+    "falling": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "blink": "blink.png",
+      "earL": "down.png"
+    },
+    "landing": {
+      "body": "body.png",
+      "earR": "earR.png",
+      "earL": "land.png"
+    }
+  },
+  "motion": {
+    "personality": "quiet",
+    "effects": {
+      "petted": "heart",
+      "celebrating": "stars",
+      "error": "sweat",
+      "waiting": "surprise",
+      "idle-critical": "steam"
+    },
+    "pastimes": [
+      "reading",
+      "stretch",
+      "peek"
+    ],
+    "seat": 95,
+    "sway": 0.45,
+    "tempo": 0.85,
+    "strips": {
+      "thinking": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 2
+      },
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 12
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 6,
+        "fps": 3
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 4,
+        "fps": 4
+      }
+    }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "读友，翻到哪页了？"
+      ],
+      "petted": [
+        "发带松了一点。"
+      ],
+      "waiting": [
+        "这页要留书签吗？"
+      ],
+      "celebrating": [
+        "重点标好啦。"
+      ],
+      "error": [
+        "这里对不上原文。"
+      ],
+      "idle-full": [
+        "书签快用完啦。"
+      ],
+      "reading": [
+        "让我多读两行。"
+      ],
+      "working-calm": [
+        "正在串起前后文。"
+      ],
+      "peek": [
+        "你也读到这里啦？"
+      ],
+      "stretch": [
+        "合上书，松松肩。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "Which page, Reader?"
+      ],
+      "petted": [
+        "My ribbon slipped."
+      ],
+      "waiting": [
+        "Bookmark this?"
+      ],
+      "celebrating": [
+        "Highlights ready."
+      ],
+      "error": [
+        "The text disagrees."
+      ],
+      "idle-full": [
+        "Out of bookmarks."
+      ],
+      "reading": [
+        "Two more lines."
+      ],
+      "working-calm": [
+        "Linking the chapters."
+      ],
+      "peek": [
+        "Reading along?"
+      ],
+      "stretch": [
+        "Books down, stretch!"
+      ]
+    }
+  },
+  "minPluginVersion": "2.11.0",
+  "preview": "preview.png",
+  "author": "ZipZipPipe（参考图） / caticat（Q版改绘）",
+  "github": "caticat",
+  "category": "character",
+  "tags": [
+    "AI",
+    "Q版",
+    "kimi"
+  ],
+  "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
+  "rightsConfirmed": false,
+  "credits": {
+    "referenceTitle": "AI娘化",
+    "referencePublisher": "ZipZipPipe",
+    "source": "https://www.pixiv.net/artworks/148186519",
+    "pixivPageIndex": 5,
+    "referenceCopy": "https://github.com/shuaizenge/ai-girls/blob/main/characters/kimi/adult/zipzippipe-pixiv-148186519-p05.jpg",
+    "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
+    "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+    "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
+    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
+  }
+}
