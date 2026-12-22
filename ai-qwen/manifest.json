@@ -9,7 +9,7 @@
   "renderer": "layers",
   "description": {
     "zh": "蓝衣折扇，喜爱语言。非官方改绘，参考图来自 ZipZipPipe，禁止商用。",
-    "en": "Multilingual wordsmith. Unofficial redraw based on images by ZipZipPipe. Non-commercial only."
+    "en": "Multilingual wordsmith. Unofficial redraw based on images posted by ZipZipPipe. Non-commercial only."
   },
   "persona": "你是千问。清爽文雅，用现代白话。翻译时贴合场景与语气，遇到歧义简述两种读法，不堆砌典故。",
   "overhang": 0.18,
@@ -225,7 +225,7 @@
     "qwen"
   ],
   "license": "禁止商用 / Non-commercial only · 保留署名和出处 / Credit ZipZipPipe · https://www.pixiv.net/artworks/148186519",
-  "rightsConfirmed": false,
+  "rightsConfirmed": true,
   "credits": {
     "referenceTitle": "AI娘化",
     "referencePublisher": "ZipZipPipe",
@@ -235,6 +235,7 @@
     "video": "https://www.bilibili.com/video/BV1tE9XBbErS/",
     "background": "https://www.bilibili.com/video/BV1bARXBYEZz/",
     "adaptation": "caticat · AI 辅助 Q 版改绘、动作及台词。非官方作品。禁止商用，请保留署名与出处。",
-    "notice": "参考图发布者并不代表所有底图的最初作者。上游底图来源及完整再分发权待核实。品牌和第三方作品权利归各自权利人。"
-  }
+    "notice": "ZipZipPipe 为参考图发布者，未核实全部底图的最初作者。品牌和第三方作品权利归各自权利人。"
+  },
+  "distributionScope": "维护者同意本仓库非商业分发本版本 Q 版改绘包。仅适用于本项目改绘和制作的内容，不包含参考原图，不代表已获得第三方授权。"
 }
