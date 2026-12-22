@@ -5,19 +5,21 @@
     "en": "Sakiko Togawa"
   },
   "description": {
-    "zh": "校服小祥 · 16 态，读书、弹琴、打盹和摸头",
-    "en": "16 poses · books, piano, naps and head pats"
+    "zh": "校服小祥 · 19 态，眨眼、翻书、弹琴与轻轻落地",
+    "en": "19 poses · blinks, page turns, piano and soft landings"
   },
   "renderer": "layers",
   "overhang": 0.26,
-  "version": "1.1.0",
+  "version": "1.3.0",
   "preview": "idle-calm.png",
   "poses": {
     "idle-calm": {
-      "body": "idle-calm.png"
+      "body": "idle-calm.png",
+      "blink": "blink.png"
     },
     "idle-full": {
-      "body": "idle-full.png"
+      "body": "idle-full.png",
+      "fxL": "steam.png"
     },
     "idle-anxious": {
       "body": "idle-anxious.png"
@@ -29,10 +31,12 @@
       "body": "thinking.png"
     },
     "working-calm": {
-      "body": "working-calm.png"
+      "body": "working-calm.png",
+      "fxL": "notes.png"
     },
     "working-stressed": {
-      "body": "working-stressed.png"
+      "body": "working-stressed.png",
+      "fxL": "working-stressed-clip.png"
     },
     "waiting": {
       "body": "waiting.png"
@@ -44,22 +48,231 @@
       "body": "sleeping.png"
     },
     "reading": {
-      "body": "reading.png"
+      "body": "reading.png",
+      "fxL": "reading-clip.png"
     },
     "executing": {
-      "body": "executing.png"
+      "body": "executing.png",
+      "fxL": "executing-clip.png"
     },
     "compacting": {
       "body": "compacting.png"
     },
     "celebrating": {
-      "body": "celebrating.png"
+      "body": "celebrating.png",
+      "fxL": "sparkles.png"
     },
     "error": {
       "body": "error.png"
     },
     "petted": {
-      "body": "petted.png"
+      "body": "petted.png",
+      "fxL": "hearts.png"
+    },
+    "rising": {
+      "body": "rising.png"
+    },
+    "falling": {
+      "body": "falling.png"
+    },
+    "landing": {
+      "body": "idle-calm.png",
+      "blink": "blink.png",
+      "fxL": "landing-clip.png"
     }
-  }
+  },
+  "speech": {
+    "zh": {
+      "hello": [
+        "我在哦。",
+        "今天也请多关照。",
+        "一起安静一会儿吧。"
+      ],
+      "petted": [
+        "唔……",
+        "轻一点哦。",
+        "头发会乱的。"
+      ],
+      "waiting": [
+        "这里请你确认。",
+        "我等你。",
+        "慢慢来就好。"
+      ],
+      "celebrating": [
+        "这样就好了。",
+        "最后一个音也落下了。",
+        "辛苦了。"
+      ],
+      "error": [
+        "有个音不对。",
+        "这里出了点差错。",
+        "先停一下吧。"
+      ],
+      "idle-full": [
+        "喝杯茶吧。",
+        "茶还温着。",
+        "休息一小会儿。"
+      ],
+      "reading": [
+        "再读一页。",
+        "这一段很喜欢。",
+        "书签放在哪里了？"
+      ],
+      "working-calm": [
+        "练一段琴。",
+        "从这小节开始。",
+        "轻一点，再轻一点。"
+      ],
+      "peek": [
+        "嗯？",
+        "你叫我吗？",
+        "我听着呢。"
+      ],
+      "stretch": [
+        "手指放松一下。",
+        "稍微歇一会儿。",
+        "调整一下坐姿。"
+      ]
+    },
+    "en": {
+      "hello": [
+        "I’m here.",
+        "Nice to see you.",
+        "A quiet moment together?"
+      ],
+      "petted": [
+        "Mm…",
+        "Gently, please.",
+        "Mind my hair."
+      ],
+      "waiting": [
+        "Please check this.",
+        "I’ll wait.",
+        "Take your time."
+      ],
+      "celebrating": [
+        "There we go.",
+        "The last note fades.",
+        "Well done."
+      ],
+      "error": [
+        "A wrong note.",
+        "Something went wrong.",
+        "Let’s pause here."
+      ],
+      "idle-full": [
+        "Tea time.",
+        "The tea is still warm.",
+        "A brief rest."
+      ],
+      "reading": [
+        "One more page.",
+        "I like this passage.",
+        "Where’s my bookmark?"
+      ],
+      "working-calm": [
+        "A little piano practice.",
+        "From this measure.",
+        "Softly, softer still."
+      ],
+      "peek": [
+        "Hm?",
+        "Did you call?",
+        "I’m listening."
+      ],
+      "stretch": [
+        "Resting my fingers.",
+        "A short pause.",
+        "Sitting up straight."
+      ]
+    }
+  },
+  "motion": {
+    "seat": 76,
+    "sway": 0.8,
+    "pastimes": [
+      "reading",
+      "idle-full",
+      "working-calm"
+    ],
+    "personality": "quiet",
+    "strips": {
+      "working-calm": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "celebrating": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "petted": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "idle-full": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 8
+      },
+      "rising": {
+        "layer": "body",
+        "frames": 8,
+        "fps": 16
+      },
+      "falling": {
+        "layer": "body",
+        "frames": 8,
+        "fps": 13
+      },
+      "reading": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 9
+      },
+      "working-stressed": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 14
+      },
+      "executing": {
+        "layer": "fxL",
+        "frames": 16,
+        "fps": 10
+      },
+      "landing": {
+        "layer": "fxL",
+        "frames": 8,
+        "fps": 24
+      }
+    },
+    "decorations": {
+      "idle-full": [
+        "fxL"
+      ],
+      "working-calm": [
+        "fxL"
+      ],
+      "celebrating": [
+        "fxL"
+      ],
+      "petted": [
+        "fxL"
+      ],
+      "landing": [
+        "fxL"
+      ]
+    }
+  },
+  "github": "caticat",
+  "author": "caticat",
+  "category": "character",
+  "tags": [
+    "sakiko",
+    "piano"
+  ],
+  "license": "Legacy fan art",
+  "minPluginVersion": "2.1.0"
 }
